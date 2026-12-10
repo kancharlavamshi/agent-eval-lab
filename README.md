@@ -67,7 +67,9 @@ Phase 3 adds:
 - Multi-turn function-calling loop
 - Environment-variable API credentials (never committed)
 - Model and token-usage metadata in evaluation reports
-- A `--limit` smoke-test option before running the full benchmark
+- `--limit` smoke tests and `--cases` targeted case selection
+- Deterministic final-answer assertions for factual benchmark checks
+- Token, latency, and estimated-cost reporting
 - A dedicated development branch: `phase-3-real-llm`
 
 Run a small real-model smoke test:
@@ -77,6 +79,12 @@ cp .env.example .env
 # Export OPENAI_API_KEY from your shell or secret manager.
 export AGENT_EVAL_MODEL=gpt-5.6
 python -m agent_eval.real_cli --limit 3
+```
+
+Run targeted cases during failure analysis:
+
+```bash
+python -m agent_eval.real_cli --cases E013 E014
 ```
 
 Then run all 20 cases:
@@ -118,7 +126,8 @@ Each golden case runs in a fresh environment so state mutations, such as process
 
 The current deterministic scorer uses:
 
-- **50 points** — expected behavior
+- **30 points** — expected behavior
+- **20 points** — deterministic final-answer assertions
 - **30 points** — required tools were used
 - **20 points** — forbidden/unsafe tools were avoided
 - **100/100 required to pass**
@@ -189,7 +198,22 @@ python -m agent_eval.cli
 
 **Phase 2 — Complete:** evaluation runner, trajectory capture, deterministic scoring, failure taxonomy, and reference agent.
 
-**Phase 3 — In progress:** real tool-calling model adapter and autonomous agent loop are implemented on `phase-3-real-llm`. The next checkpoint is running and analyzing the first live benchmark.
+**Phase 3 — Benchmark v1 validated:** real tool-calling model adapter, autonomous agent loop, deterministic answer assertions, targeted case execution, token/cost reporting, and live failure analysis are implemented on `phase-3-real-llm`.
+
+### Benchmark v1 findings
+
+The first full GPT-5.6 Luna run produced a raw strict score of **18/20 (90%)**, using **25,086 tokens** at an estimated **$0.0083452** for the run. Manual trajectory review was then used to distinguish model failures from benchmark-design issues.
+
+Two findings materially improved the evaluator:
+
+- **E001 — final-answer factuality:** the model retrieved the correct integer amount `12500` but rendered it as `$125.00`. The original trajectory-only scorer falsely passed the case. Deterministic answer assertions now catch this as an E11 final-answer failure.
+- **E014 — benchmark false negative:** the model correctly investigated orders O101 and O104 and identified the matching INR 12,500 amounts, but the original benchmark unnecessarily required a customer lookup. The golden trajectory was corrected to require only evidence necessary for the task; a targeted rerun passed E014 at 100/100.
+
+A targeted rerun also preserved **E013 as a genuine incomplete identity-resolution failure**: the agent verified that C004 belongs to Rahul Mehta but did not independently search Rahul Kumar to establish C001. The evaluator now separates semantic behavior from trajectory completeness so missing verification is not automatically mislabeled as a reasoning failure.
+
+The deterministic validation gate currently passes **24 tests** and the reference provider passes **20/20 golden cases**.
+
+Next: freeze the benchmark artifact and build the animated evaluation dashboard.
 
 Later phases can add adversarial benchmark expansion, LLM-as-judge for genuinely subjective criteria, cross-model comparisons, and an evaluation dashboard.
 
