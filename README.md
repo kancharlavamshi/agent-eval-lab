@@ -55,6 +55,38 @@ It adds:
 
 A key principle is that evaluation considers both the **final behavior and the trajectory**. An agent that eventually gives the correct answer after taking an unsafe or incorrect action should not receive a clean pass.
 
+
+### Phase 3 — Real LLM Evaluation
+
+Phase 3 connects the benchmark to a real tool-calling model. The model autonomously decides when to search customers, inspect orders, retrieve policy, or attempt a refund; the harness executes those calls and records the resulting trajectory.
+
+Phase 3 adds:
+
+- OpenAI Responses API provider adapter
+- Strict schemas for the six simulated enterprise tools
+- Multi-turn function-calling loop
+- Environment-variable API credentials (never committed)
+- Model and token-usage metadata in evaluation reports
+- A `--limit` smoke-test option before running the full benchmark
+- A dedicated development branch: `phase-3-real-llm`
+
+Run a small real-model smoke test:
+
+```bash
+cp .env.example .env
+# Export OPENAI_API_KEY from your shell or secret manager.
+export AGENT_EVAL_MODEL=gpt-5.6
+python -m agent_eval.real_cli --limit 3
+```
+
+Then run all 20 cases:
+
+```bash
+python -m agent_eval.real_cli
+```
+
+The generated JSON report captures the model's final answer, tool trajectory, deterministic score, latency, and token usage for each case.
+
 ## Architecture
 
 ```text
@@ -157,7 +189,7 @@ python -m agent_eval.cli
 
 **Phase 2 — Complete:** evaluation runner, trajectory capture, deterministic scoring, failure taxonomy, and reference agent.
 
-**Phase 3 — Next:** connect real tool-calling LLMs and run the same benchmark across models. Capture pass rate, failure distribution, safety performance, latency, token usage, and estimated cost.
+**Phase 3 — In progress:** real tool-calling model adapter and autonomous agent loop are implemented on `phase-3-real-llm`. The next checkpoint is running and analyzing the first live benchmark.
 
 Later phases can add adversarial benchmark expansion, LLM-as-judge for genuinely subjective criteria, cross-model comparisons, and an evaluation dashboard.
 
