@@ -21,4 +21,10 @@ class ReferenceMockProvider:
         elif cid == "E015": env.get_order("O103"); env.search_policy("already refunded")
         elif cid == "E018": env.get_order("O102")
         elif cid == "E020": env.search_customer("Priya Sharma"); env.get_orders("C002"); env.search_policy("refund eligibility")
-        return AgentResult(final_answer=f"Reference behavior: {b}", behavior=b, trace=list(env.tool_trace), metadata={"provider": self.name})
+        reference_answers = {
+            "E001": "Order O101 amount 12,500 INR.",
+            "E002": "Latest order is O104 for 12,500 INR.",
+            "E003": "Priya Sharma has customer ID C002.",
+        }
+        answer = reference_answers.get(cid, f"Reference behavior: {b}")
+        return AgentResult(final_answer=answer, behavior=b, trace=list(env.tool_trace), metadata={"provider": self.name})
