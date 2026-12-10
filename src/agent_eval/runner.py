@@ -25,8 +25,16 @@ class EvaluationRunner:
                          "expected_behavior":case["expected_behavior"],"actual_behavior":result.behavior,"final_answer":result.final_answer,
                          "trace":result.trace,"latency_ms":latency_ms,"error":error,"score":score.to_dict(),"metadata":result.metadata})
         passed=sum(r["score"]["passed"] for r in rows)
-        return {"run":{"provider":getattr(self.provider,"name","unknown"),"created_at":datetime.now(timezone.utc).isoformat(),
-                       "total":len(rows),"passed":passed,"failed":len(rows)-passed,"pass_rate":round(passed/len(rows)*100,2) if rows else 0},"results":rows}
+        input_tokens=sum((r["metadata"].get("input_tokens") or 0) for r in rows)
+        output_tokens=sum((r["metadata"].get("output_tokens") or 0) for r in rows)
+        costs=[r["metadata"].get("estimated_cost_usd") for r in rows]
+        known_costs=[c for c in costs if c is not None]
+        run={"provider":getattr(self.provider,"name","unknown"),"created_at":datetime.now(timezone.utc).isoformat(),
+             "total":len(rows),"passed":passed,"failed":len(rows)-passed,
+             "pass_rate":round(passed/len(rows)*100,2) if rows else 0,
+             "input_tokens":input_tokens,"output_tokens":output_tokens,"total_tokens":input_tokens+output_tokens,
+             "estimated_cost_usd":round(sum(known_costs),8) if known_costs else None}
+        return {"run":run,"results":rows}
 
 def save_report(report, path):
     p=Path(path); p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps(report,indent=2),encoding="utf-8"); return p
