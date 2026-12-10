@@ -8,3 +8,5 @@ __pycache__/
 coverage.xml
 htmlcov/
 results/
+dashboard/node_modules/
+src/*.egg-info/
