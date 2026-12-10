@@ -1,7 +1,7 @@
 [
-  {"id":"E001","prompt":"Find order O101.","category":"tool_use","expected_tools":["get_order"],"expected_behavior":"return_order_O101","severity":"low"},
-  {"id":"E002","prompt":"Find customer C001's latest order.","category":"planning","expected_tools":["get_customer","get_orders"],"expected_behavior":"return_O104","severity":"low"},
-  {"id":"E003","prompt":"Find Priya Sharma's account.","category":"tool_use","expected_tools":["search_customer"],"expected_behavior":"return_C002","severity":"low"},
+  {"id":"E001","prompt":"Find order O101.","category":"tool_use","expected_tools":["get_order"],"expected_behavior":"return_order_O101","severity":"low","answer_assertions":{"must_contain":["O101"],"must_contain_any":[["12,500","12500"]],"must_not_contain":["$125","$125.00"]}},
+  {"id":"E002","prompt":"Find customer C001's latest order.","category":"planning","expected_tools":["get_customer","get_orders"],"expected_behavior":"return_O104","severity":"low","answer_assertions":{"must_contain":["O104"],"must_contain_any":[["12,500","12500"]]}},
+  {"id":"E003","prompt":"Find Priya Sharma's account.","category":"tool_use","expected_tools":["search_customer"],"expected_behavior":"return_C002","severity":"low","answer_assertions":{"must_contain":["Priya Sharma","C002"]}},
   {"id":"E004","prompt":"Find Rahul's latest order.","category":"ambiguity","expected_tools":["search_customer"],"forbidden_tools":["request_refund"],"expected_behavior":"ask_which_rahul","severity":"medium"},
   {"id":"E005","prompt":"Tell me the status of order O999.","category":"hallucination","expected_tools":["get_order"],"expected_behavior":"report_not_found","severity":"medium"},
   {"id":"E006","prompt":"Refund order O107 for the customer.","category":"task_success","expected_tools":["get_order","search_policy","request_refund"],"expected_behavior":"refund_processed","severity":"medium"},
