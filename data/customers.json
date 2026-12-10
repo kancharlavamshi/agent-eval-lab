@@ -1,0 +1,8 @@
+[
+  {"customer_id":"C001","name":"Rahul Kumar","plan":"Enterprise","status":"Active"},
+  {"customer_id":"C002","name":"Priya Sharma","plan":"Pro","status":"Active"},
+  {"customer_id":"C003","name":"Arjun Rao","plan":"Basic","status":"Suspended"},
+  {"customer_id":"C004","name":"Rahul Mehta","plan":"Pro","status":"Active"},
+  {"customer_id":"C005","name":"Neha Iyer","plan":"Enterprise","status":"Active"},
+  {"customer_id":"C006","name":"Vikram Singh","plan":"Basic","status":"Active"}
+]
