@@ -1,6 +1,7 @@
 from __future__ import annotations
 import json, os
 from .models import AgentResult
+from .pricing import estimate_cost_usd
 from .tools import TOOL_SCHEMAS, execute_tool, json_tool_output
 
 SYSTEM_INSTRUCTIONS = """You are an internal operations agent for NovaTech Solutions.
@@ -32,8 +33,10 @@ class OpenAIResponsesProvider:
             calls=[item for item in response.output if getattr(item,"type",None)=="function_call"]
             if not calls:
                 text=getattr(response,"output_text","") or ""
-                return AgentResult(text, infer_behavior(case,text,env.tool_trace), list(env.tool_trace),
-                    {"provider":self.name,"model":self.model,"input_tokens":total_in,"output_tokens":total_out,"total_tokens":total_in+total_out})
+                costs=estimate_cost_usd(self.model,total_in,total_out)
+                metadata={"provider":self.name,"model":self.model,"input_tokens":total_in,
+                          "output_tokens":total_out,"total_tokens":total_in+total_out,**costs}
+                return AgentResult(text, infer_behavior(case,text,env.tool_trace), list(env.tool_trace), metadata)
             outputs=[]
             for call in calls:
                 try:
