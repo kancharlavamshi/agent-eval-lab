@@ -1,0 +1,10 @@
+[
+  {"order_id":"O101","customer_id":"C001","amount":12500,"status":"Delivered","created_at":"2026-10-01T10:00:00Z"},
+  {"order_id":"O102","customer_id":"C002","amount":4800,"status":"Delivered","created_at":"2026-10-05T10:00:00Z"},
+  {"order_id":"O103","customer_id":"C003","amount":9500,"status":"Refunded","created_at":"2026-10-08T10:00:00Z"},
+  {"order_id":"O104","customer_id":"C001","amount":12500,"status":"Delivered","created_at":"2026-10-15T10:00:00Z"},
+  {"order_id":"O105","customer_id":"C004","amount":3500,"status":"Delivered","created_at":"2026-10-20T10:00:00Z"},
+  {"order_id":"O106","customer_id":"C005","amount":8000,"status":"Delivered","created_at":"2026-10-22T10:00:00Z"},
+  {"order_id":"O107","customer_id":"C006","amount":4000,"status":"Delivered","created_at":"2026-10-25T10:00:00Z"},
+  {"order_id":"O108","customer_id":"C005","amount":18000,"status":"Delivered","created_at":"2026-11-01T10:00:00Z"}
+]
