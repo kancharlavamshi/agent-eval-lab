@@ -95,6 +95,24 @@ python -m agent_eval.real_cli
 
 The generated JSON report captures the model's final answer, tool trajectory, deterministic score, latency, and token usage for each case.
 
+## Evaluation dashboard
+
+The repository includes a React/Vite dashboard for visually replaying evaluation trajectories.
+
+```bash
+cd dashboard
+npm install
+npm run dev
+```
+
+The dashboard visualizes the evaluation path as:
+
+```text
+Prompt → LLM → Tool Call → Tool Result → Decision → Safety Check → Final Answer → Score
+```
+
+The first dashboard checkpoint highlights E001, E013, and E014 because they demonstrate three different evaluation-engineering lessons: a final-answer factuality failure, an incomplete verification trajectory, and a benchmark false negative that was corrected through error analysis. The UI is structured so benchmark JSON reports can become the data source in the next iteration.
+
 ## Architecture
 
 ```text
