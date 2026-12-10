@@ -8,4 +8,3 @@ __pycache__/
 coverage.xml
 htmlcov/
 results/
-dashboard/public/benchmark-report.json
